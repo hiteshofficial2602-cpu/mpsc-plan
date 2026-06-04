@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPSC Combined Prelims — Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface2: #f0ece1;
+    --text: #1a1208;
+    --text2: #4a3f2a;
+    --text3: #7a6a50;
+    --accent: #b5451b;
+    --accent2: #1b5c8a;
+    --accent3: #2a7a3b;
+    --border: #d4c9b0;
+    --tag-bg: #fdf3e7;
+    --tag-border: #e8c88a;
+    --blue-bg: #e8f2fa;
+    --green-bg: #e6f5ea;
+    --red-bg: #faeaea;
+    --purple-bg: #f0eaf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--text);
+    color: #f5f2eb;
+    padding: 3rem 4rem 2.5rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #b5a888;
+    margin-bottom: .75rem;
+  }
+  .header h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f5f2eb;
+    margin-bottom: .75rem;
+  }
+  .header-sub {
+    color: #b5a888;
+    font-size: 14px;
+    max-width: 600px;
+  }
+  .header-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hbadge {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #e8dfc8;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 4rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .nav a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 4rem 4rem; }
+
+  /* ─── EXAM PATTERN BOX ─── */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+  .pcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .pcard-num {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .pcard-label { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+  /* ─── SUBJECT SECTIONS ─── */
+  .subject {
+    margin: 2.5rem 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .subject-header {
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .subject-header:hover { background: var(--surface2); }
+  .subj-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .subj-info { flex: 1; }
+  .subj-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .subj-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .subj-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    padding: 2px 10px; border-radius: 20px;
+    border: 1px solid var(--tag-border);
+    background: var(--tag-bg); color: var(--accent);
+  }
+  .tag.blue { background: var(--blue-bg); border-color: #9cc3e0; color: var(--accent2); }
+  .tag.green { background: var(--green-bg); border-color: #8ec9a0; color: var(--accent3); }
+  .subj-chevron { font-size: 18px; color: var(--text3); transition: transform .25s; }
+  .subj-chevron.open { transform: rotate(180deg); }
+
+  .subject-body { display: none; padding: 1.75rem; }
+  .subject-body.open { display: block; }
+
+  /* ─── INSIDE A SUBJECT ─── */
+  .overview-box {
+    background: var(--surface2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+    color: var(--text2);
+  }
+
+  .unit { margin: 1.5rem 0; }
+  .unit-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .unit-num {
+    background: var(--accent);
+    color: white; width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .topic-grid { display: grid; gap: 6px; }
+  .topic-row {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 8px;
+    align-items: start;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .topic-row:hover { background: var(--surface2); }
+  .topic-bullet {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .topic-text { font-size: 14px; color: var(--text); }
+  .topic-note { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* ─── HOW TO PREPARE ─── */
+  .prep-box {
+    margin-top: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prep-box-title {
+    background: var(--text);
+    color: #f5f2eb;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    padding: 8px 16px;
+  }
+  .prep-body { padding: 1rem 1.25rem; }
+  .prep-section { margin-bottom: 1rem; }
+  .prep-label {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .07em;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .prep-list { list-style: none; }
+  .prep-list li {
+    font-size: 13px; color: var(--text2);
+    padding: 4px 0 4px 16px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .prep-list li:last-child { border: none; }
+  .prep-list li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 16px; line-height: 1.4;
+  }
+  .book-item {
+    display: flex; gap: 8px; align-items: baseline;
+    font-size: 13px; color: var(--text2);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .book-item:last-child { border: none; }
+  .book-icon { color: var(--accent2); flex-shrink: 0; }
+  .depth-pill {
+    display: inline-block;
+    font-size: 11px; padding: 2px 8px;
+    border-radius: 20px; margin-left: 6px; font-weight: 500;
+  }
+  .depth-low { background: var(--green-bg); color: var(--accent3); }
+  .depth-mid { background: #fff8e0; color: #8a6000; }
+  .depth-high { background: var(--red-bg); color: #8a1b1b; }
+
+  /* ─── PRIORITY TABLE ─── */
+  .priority-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 13px; }
+  .priority-table th {
+    background: var(--text); color: #f5f2eb;
+    padding: 8px 12px; text-align: left; font-weight: 500;
+  }
+  .priority-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .priority-table tr:hover td { background: var(--surface2); }
+  .prio-high { color: #8a1b1b; font-weight: 600; }
+  .prio-med { color: #8a6000; font-weight: 600; }
+  .prio-low { color: var(--accent3); font-weight: 600; }
+
+  /* ─── STRATEGY BOXES ─── */
+  .strat-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.5rem 0; }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem;
+    border-top: 3px solid;
+  }
+  .phase-num { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; opacity: .6; }
+  .phase-title { font-family: 'Crimson Pro', serif; font-size: 1.1rem; font-weight: 700; margin: 4px 0 8px; }
+  .phase-months { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+  .phase-points { font-size: 13px; color: var(--text2); }
+  .phase-points li { margin: 4px 0 4px 14px; }
+
+  /* ─── WARNINGS / TIPS ─── */
+  .tip-box {
+    background: var(--green-bg);
+    border: 1px solid #8ec9a0;
+    border-radius: 8px; padding: 1rem 1.25rem;
+    margin: 1rem 0; font-size: 13px; color: #1a4028;
+  }
+  .warn-box {
+    background: var(--red-bg);
+    border: 1px solid #e0a0a0;
+    border-radius: 8px; padding: 1rem 1.25rem;
+    margin: 1rem 0; font-size: 13px; color: #5a1010;
+  }
+  .tip-box strong, .warn-box strong { font-weight: 600; display: block; margin-bottom: 4px; }
+
+  /* ─── SECTION HEADING ─── */
+  .section-heading {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--text);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* ─── MISTAKES TABLE ─── */
+  .mistakes-list { list-style: none; margin: 1rem 0; }
+  .mistake-item {
+    display: flex; gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .mistake-num {
+    background: var(--accent);
+    color: white; min-width: 24px; height: 24px;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 12px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .mistake-text { color: var(--text2); }
+  .mistake-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text); color: #b5a888;
+    text-align: center; padding: 2rem;
+    font-size: 12px; margin-top: 3rem;
+  }
+
+  @media (max-width: 700px) {
+    .header { padding: 2rem 1.5rem; }
+    .nav { padding: .75rem 1rem; }
+    .container { padding: 1.5rem 1rem 3rem; }
+    .header h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">Maharashtra Public Service Commission</div>
+  <h1>MPSC Combined Prelims<br>Complete Study Guide</h1>
+  <p class="header-sub">Group B & C — PSI · STI · ASO · All Posts | Prelims GAT Paper | 100 Questions · 100 Marks · 60 Minutes</p>
+  <div class="header-badges">
+    <span class="hbadge">📋 7 Subjects Covered</span>
+    <span class="hbadge">📚 Books Recommended</span>
+    <span class="hbadge">🎯 Depth Guidance</span>
+    <span class="hbadge">⚡ Negative Marking: ¼ per wrong</span>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <a href="#pattern">Exam Pattern</a>
+  <a href="#current">Current Affairs</a>
+  <a href="#polity">Polity</a>
+  <a href="#history">History</a>
+  <a href="#geography">Geography</a>
+  <a href="#economy">Economy</a>
+  <a href="#science">Science</a>
+  <a href="#arithmetic">Arithmetic & IQ</a>
+  <a href="#strategy">Preparation Strategy</a>
+  <a href="#mistakes">Common Mistakes</a>
+</nav>
+
+<div class="container">
+
+  <!-- EXAM PATTERN -->
+  <div id="pattern">
+    <h2 class="section-heading">📊 Exam Pattern at a Glance</h2>
+    <div class="pattern-grid">
+      <div class="pcard"><div class="pcard-num">100</div><div class="pcard-label">Total Questions</div></div>
+      <div class="pcard"><div class="pcard-num">100</div><div class="pcard-label">Total Marks</div></div>
+      <div class="pcard"><div class="pcard-num">60</div><div class="pcard-label">Minutes</div></div>
+      <div class="pcard"><div class="pcard-num">−¼</div><div class="pcard-label">Per Wrong Answer</div></div>
+      <div class="pcard"><div class="pcard-num">OMR</div><div class="pcard-label">Mode (Offline)</div></div>
+      <div class="pcard"><div class="pcard-num">En+Mr</div><div class="pcard-label">Bilingual Paper</div></div>
+    </div>
+    <div class="warn-box">
+      <strong>⚠ Negative Marking Strategy</strong>
+      You get 36 seconds per question. Never guess blindly — one wrong answer costs you 1.25 marks (−0.25 deducted + lost +1 you could have earned). Only attempt a question if you can eliminate at least 2 options with confidence.
+    </div>
+
+    <!-- SUBJECT-WISE WEIGHTAGE -->
+    <h2 class="section-heading" style="font-size:1.1rem; margin-top:1.5rem;">Subject-wise Approximate Weightage</h2>
+    <table class="priority-table">
+      <thead><tr><th>Subject</th><th>~Questions</th><th>Priority</th><th>Difficulty</th></tr></thead>
+      <tbody>
+        <tr><td>Current Affairs</td><td>10–15</td><td class="prio-high">Very High</td><td>Variable</td></tr>
+        <tr><td>History (India + Maharashtra)</td><td>12–15</td><td class="prio-high">Very High</td><td>Moderate</td></tr>
+        <tr><td>Arithmetic & Intelligence Test</td><td>12–15</td><td class="prio-high">Very High</td><td>Moderate</td></tr>
+        <tr><td>Geography (India + Maharashtra)</td><td>10–12</td><td class="prio-high">High</td><td>Moderate</td></tr>
+        <tr><td>Polity & Governance</td><td>10–12</td><td class="prio-med">High</td><td>Moderate</td></tr>
+        <tr><td>General Science</td><td>10–12</td><td class="prio-med">High</td><td>Low–Moderate</td></tr>
+        <tr><td>Economy</td><td>8–10</td><td class="prio-med">Medium</td><td>Moderate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================== CURRENT AFFAIRS =================== -->
+  <div id="current">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#faeaea">📰</div>
+        <div class="subj-info">
+          <div class="subj-title">1. Current Affairs — चालू घडामोडी</div>
+          <div class="subj-meta">~10–15 Questions | Global + India + Maharashtra focus</div>
+          <div class="subj-tags">
+            <span class="tag">Top Priority</span>
+            <span class="tag blue">18 months coverage</span>
+            <span class="tag green">Dynamic — changes every exam</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          Current affairs is the most scoring section because it rewards disciplined daily reading — not years of study. Questions focus on the <strong>last 12–18 months</strong> before the exam. Maharashtra-specific events always appear (usually 3–5 questions).
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>National Events & Government</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Major central government schemes launched/extended <span class="depth-pill depth-high">Deep</span><div class="topic-note">PMAY, PM-KISAN, Jal Jeevan Mission, PM Vishwakarma — know objective, beneficiary, budget</div></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Key appointments — President, Vice-President, PM, CJI, RBI Governor, Election Commissioner <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Union Budget — major announcements, tax changes, flagship allocation <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Parliament: Bills passed, Constitutional Amendments <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Supreme Court important judgements — especially rights-based <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Maharashtra State Events</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Maharashtra CM, Governor, key cabinet ministers <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Maharashtra State Budget — key schemes for farmers, women, youth <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Maharashtra-specific schemes: Ladki Bahin Yojana, Atal Setu, Metro expansion <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Awards: Maharashtra Bhushan, State awards for arts/literature <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Maharashtra elections, by-elections, results <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>International Events</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">G20, G7, SCO, BRICS — host, theme, key outcomes <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">India's foreign policy — bilateral agreements, trade deals <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Climate change summits (COP), Paris Agreement updates <span class="depth-pill depth-low">Low–Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Heads of state of major countries (US, UK, China, Russia) <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">4</div>Sports, Awards & Science</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Olympics, CWG, Asian Games — India's medals, gold medallists <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Bharat Ratna, Padma Vibhushan/Bhushan/Shri — all recipients <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Nobel Prizes — subject, winner, reason <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">ISRO missions — Chandrayaan-3, Aditya-L1, Gaganyaan updates <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Khel Ratna, Arjuna Award winners <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — CURRENT AFFAIRS</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Daily Routine (15 min/day is enough)</div>
+              <ul class="prep-list">
+                <li>Read The Hindu or Loksatta — focus on headlines, government news, appointments</li>
+                <li>Maintain a physical "Current Affairs Notebook" — date, event, 1-line significance</li>
+                <li>WhatsApp/Telegram MPSC Current Affairs channels for Maharashtra news daily</li>
+              </ul>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Monthly Revision</div>
+              <ul class="prep-list">
+                <li>Pratiyogita Darpan (English) or Chalu Ghadamodi (Marathi) — read every month</li>
+                <li>Make a monthly 1-page table: schemes / appointments / sports / international</li>
+                <li>Revise your notebook every Sunday — what you don't revise, you forget in 3 days</li>
+              </ul>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Depth Required</div>
+              <ul class="prep-list">
+                <li>Schemes: Know the full name, year launched, objective, target beneficiary, implementing ministry</li>
+                <li>Appointments: Name + post + who they replaced (if notable)</li>
+                <li>Events: Who, what, when, where — 4 Ws are enough</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== POLITY =================== -->
+  <div id="polity">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#e8f2fa">🏛️</div>
+        <div class="subj-info">
+          <div class="subj-title">2. Polity & Governance — राज्यशास्त्र</div>
+          <div class="subj-meta">~10–12 Questions | Constitution + State & Village Administration</div>
+          <div class="subj-tags">
+            <span class="tag">High Priority</span>
+            <span class="tag blue">Laxmikanth is must</span>
+            <span class="tag green">Maharashtra focus: Panchayat Raj</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          Polity is highly predictable — same concepts repeat every year in different forms. If you master Laxmikanth Chapters 1–30 + Maharashtra-specific governance, you can score 8–10 out of 10–12 questions. <strong>Maharashtra always tests Panchayati Raj separately</strong> — treat it as its own chapter.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Indian Constitution — Foundations</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Historical background — making of the Constitution, Constituent Assembly <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Preamble — meaning of each word (Sovereign, Socialist, Secular, Democratic, Republic) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Schedules — all 12 schedules with what they contain <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Parts — Parts I to XXII, what each covers <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Important Constitutional Amendments — 42nd, 44th, 52nd, 61st, 73rd, 74th, 86th, 101st (GST) <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Fundamental Rights, DPSP & Duties</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Articles 12–35 — all 6 Fundamental Rights with Article numbers <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Articles 36–51 — DPSP categories (Socialist, Gandhian, Liberal-Intellectual) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Article 51A — 11 Fundamental Duties (added by 42nd Amendment) <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Difference between FR and DPSP — justiciable vs non-justiciable <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Writs — Habeas Corpus, Mandamus, Certiorari, Prohibition, Quo Warranto <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Union Government — Executive & Legislature</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">President — powers, election, impeachment, ordinance power <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Prime Minister and Council of Ministers — Article 74, 75 <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Parliament — Lok Sabha + Rajya Sabha, composition, powers <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Types of bills — Ordinary, Money, Constitution Amendment <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Speaker of Lok Sabha — powers, no-confidence motion process <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">4</div>Judiciary</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Supreme Court — composition, jurisdiction (original, appellate, advisory) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">High Courts — appointment of judges, jurisdiction <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Judicial review and Judicial activism — PIL concept <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Lokpal and Lokayukta — difference, purpose <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">5</div>State Government & Maharashtra Governance <span style="color:#b5451b">(★ Very Important)</span></div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Governor — powers, discretionary powers, role in state <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Maharashtra Vidhan Sabha + Vidhan Parishad — composition, elections <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Chief Minister — powers, appointment, removal <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">District Administration — Collector, Tahsildar, Talathi hierarchy <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Maharashtra Zilla Parishad — structure, powers, elections <span class="depth-pill depth="high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">6</div>Panchayati Raj & Village Administration <span style="color:#b5451b">(★★ Highest in Polity)</span></div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">73rd Constitutional Amendment — what it did, Year (1992) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Three-tier structure — Gram Panchayat → Panchayat Samiti → Zilla Parishad <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Gram Sabha vs Gram Panchayat — difference, powers <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">11th Schedule — 29 subjects given to Panchayats <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">State Election Commission — appointment, powers <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">74th Amendment — Urban Local Bodies, Nagar Panchayat, Nagarpalika, Mahanagara Palika <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Maharashtra Village Panchayat Act — key provisions <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — POLITY</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Primary Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>M. Laxmikanth — "Indian Polity"</strong> — Chapters 1–30 for Prelims. The single best book. Don't read full book — focus on marked chapters.</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>NCERT Class 9 Democratic Politics I & II</strong> — Read first to build foundation.</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>Maharashtra State Board Class 10 Civics</strong> — for Panchayati Raj and Maharashtra governance specifically.</span></div>
+              <div class="book-item"><span class="book-icon">④</span><span><strong>K. Sagar MPSC Polity Notes (Marathi)</strong> — compiled, exam-specific, covers Maharashtra administration well.</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Preparation Approach</div>
+              <ul class="prep-list">
+                <li>Learn all Article numbers — not by rote but by associating with the right (e.g., Art. 21 = Right to Life)</li>
+                <li>Make a one-page chart of Government structure: President → PM → Cabinet → Parliament</li>
+                <li>Panchayati Raj: draw the three-tier pyramid and fill in roles — very effective for memory</li>
+                <li>Solve 50 previous year MPSC polity questions — many repeat verbatim</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== HISTORY =================== -->
+  <div id="history">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#f0eaf8">📜</div>
+        <div class="subj-info">
+          <div class="subj-title">3. History — इतिहास</div>
+          <div class="subj-meta">~12–15 Questions | Modern India + Deep Maharashtra Focus</div>
+          <div class="subj-tags">
+            <span class="tag">Very High Priority</span>
+            <span class="tag blue">50% Maharashtra-specific</span>
+            <span class="tag green">Social Reform movements always asked</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          History has 2 clear halves: <strong>Modern Indian History</strong> (1757–1947) and <strong>Maharashtra History</strong> (Maratha Empire + Social Reforms). MPSC questions skew heavily toward Maharashtra — allocate 60% of your history time to Maharashtra-specific content. Ancient and Medieval history have very few questions.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Modern Indian History (1757–1947)</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">British East India Company — trade to territorial control <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Revolt of 1857 — causes, centres (Meerut, Delhi, Kanpur, Jhansi, Lucknow), leaders <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Indian National Congress — founding (1885), moderate vs extremist phase <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Partition of Bengal (1905) and Swadeshi Movement <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Mahatma Gandhi — Satyagraha, Non-Cooperation (1920), Civil Disobedience (1930), Quit India (1942) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Dandi March 1930 — route, significance <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Constitutional Reforms: Morley-Minto (1909), Montagu-Chelmsford (1919), GoI Act 1935 <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Subhash Chandra Bose — INA, Azad Hind Fauj <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#7a3b8a"></div><div class="topic-text">Partition of India (1947) — Mountbatten Plan, Radcliffe Line <span class="depth-pill depth-low">Low</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Maratha Empire & Maharashtra History <span style="color:#b5451b">(★★ Highest Weightage)</span></div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Chhatrapati Shivaji Maharaj — birth (1630 Shivneri), coronation (1674 Raigad), administration <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Shivaji's battles — Pratapgad (Afzal Khan 1659), Sinhagad (Tanaji 1670), Purandar Treaty (1665) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Shivaji's administration — Ashta Pradhan, revenue system, military <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Sambhaji Maharaj — period, conflicts with Aurangzeb <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Peshwa period — Balaji Vishwanath → Bajirao I → Balaji Bajirao → Madhavrao <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Third Battle of Panipat (1761) — causes, result, impact on Maratha Empire <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Anglo-Maratha Wars (3 wars) — key events, treaties, end of Maratha power <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Social & Religious Reform Movements in Maharashtra <span style="color:#b5451b">(★★★ Always Asked)</span></div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Mahatma Jyotiba Phule — Satya Shodhak Samaj (1873), women's education, anti-caste <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Savitribai Phule — first women's school, role in education <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Dr. B.R. Ambedkar — Mahad Satyagraha (1927), temple entry, Poona Pact (1932), Constitution drafting <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Bal Gangadhar Tilak — "Swaraj is my birthright", Ganesh festival, Shiv Jayanti, Kesari newspaper <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Gopal Ganesh Agarkar — rationalism, widow remarriage <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">M.G. Ranade — Prarthana Samaj, social reform, widow remarriage <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Sant Gadge Baba — sanitation movement, "Gadge Maharaj Gram Swachhata Abhiyan" <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Samyukta Maharashtra Movement (1960) — how Maharashtra state was formed <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Vinoba Bhave — Bhoodan Movement, Gramdan <span class="depth-pill depth-low">Low</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — HISTORY</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>Spectrum — "A Brief History of Modern India"</strong> by Rajiv Ahir — standard for Modern India. Read Chapters 1–20.</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>Maharashtra State Board Class 8, 9, 10 History books</strong> — essential for Maratha history + Social Reforms. Non-negotiable.</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>K. Sagar / Navneet MPSC History</strong> (Marathi) — covers Maharashtra-specific content in exam-focused style.</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Approach</div>
+              <ul class="prep-list">
+                <li>Make a timeline poster: 1600 → 1947 — paste it on your wall. Dates get remembered visually.</li>
+                <li>Social reformers: make a table — Name | Year born | Organisation | Main work | Famous event</li>
+                <li>For Maratha history: draw a family tree of Shivaji → Sambhaji → Rajaram → Shahu → Peshwas</li>
+                <li>Never study Ancient/Medieval history deeply — only 1–2 questions max, not worth the time</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== GEOGRAPHY =================== -->
+  <div id="geography">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#e6f5ea">🗺️</div>
+        <div class="subj-info">
+          <div class="subj-title">4. Geography — भूगोल</div>
+          <div class="subj-meta">~10–12 Questions | Earth + India + Deep Maharashtra Focus</div>
+          <div class="subj-tags">
+            <span class="tag">High Priority</span>
+            <span class="tag blue">Maharashtra Geography: 50% of questions</span>
+            <span class="tag green">Maps are your best tool</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          Geography is map-based learning. The more you draw maps, the more you remember. MPSC consistently tests Maharashtra's rivers, soils, districts, and industries. Studying with an atlas is essential — not optional.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Physical Geography — Earth & World</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Structure of Earth — crust, mantle, core; types of rocks <span class="depth-pill depth-low">Low</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Latitudes and Longitudes — Tropic of Cancer, Equator, Prime Meridian through India <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Earthquakes and Volcanoes — types, Ring of Fire, Richter scale <span class="depth-pill depth-low">Low</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Atmosphere — layers (troposphere, stratosphere etc.), weather vs climate <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Ocean currents — warm and cold; El Nino effect on Indian monsoon <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Indian Geography — Physical</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Physiographic divisions — Himalayas, Great Plains, Peninsular Plateau, Coastal Plains, Islands <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Major rivers — Ganga, Brahmaputra, Indus system; Deccan rivers (Krishna, Godavari, Kaveri, Narmada) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Indian Monsoon — SW and NE monsoon, factors, rainfall distribution <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Soil types in India — Alluvial, Black, Red, Laterite, Desert, Mountain soils — where found, crops <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Forest types — Tropical evergreen, deciduous, mangrove, thorn forests — locations <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Natural Resources — coal, iron ore, petroleum, minerals — major states <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Maharashtra Geography <span style="color:#b5451b">(★★ Always 5–6 Questions)</span></div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Geographical divisions — Konkan, Sahyadri, Deccan Plateau, Vidarbha, Marathwada — characteristics <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Western Ghats (Sahyadri) — major peaks: Kalsubai (1646m, highest), Salher, Harishchandragad <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Maharashtra Rivers: Godavari, Krishna, Bhima, Tapi, Koyna, Wardha, Wainganga, Purna — origins, tributaries <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Soils of Maharashtra — Black (Regur) cotton soil — Vidarbha; Laterite — Konkan <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Agriculture in Maharashtra — Sugarcane (top), Cotton, Onion (Nashik), Grapes, Oranges (Nagpur), Turmeric (Sangli) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Dams — Koyna (largest), Jayakwadi, Ujani, Bhandardara, Gangapur — river & district <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Wildlife Sanctuaries/National Parks — Tadoba (tiger), Navegaon, Melghat, Bhimashankar, Sanjay Gandhi NP <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Lonar Lake — unique saline/alkaline meteorite crater lake — Buldhana district <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Industrial zones — Mumbai (finance), Pune (auto/IT), Nashik (wine/auto), Aurangabad (auto), Nagpur (orange, cotton) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Districts bordering states — know which Maharashtra district borders which state <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — GEOGRAPHY</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>NCERT Class 11 "India Physical Environment"</strong> — for Indian physical geography fundamentals</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>Maharashtra State Board Class 9–10 Geography</strong> — the single most important source for Maharashtra geography</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>Orient BlackSwan School Atlas</strong> — use constantly while studying. Mark rivers, dams, peaks.</span></div>
+              <div class="book-item"><span class="book-icon">④</span><span><strong>K. Sagar MPSC Geography (Marathi)</strong> — exam-focused, Maharashtra-specific</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Key Technique: Map Practice</div>
+              <ul class="prep-list">
+                <li>Draw Maharashtra's blank outline map weekly — fill in rivers, dams, peaks, districts from memory</li>
+                <li>Make a "Maharashtra Data Table": District | Major crop | Famous for | River nearby</li>
+                <li>For rivers: trace each river from source to mouth on the map, noting which dams are on it</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== ECONOMY =================== -->
+  <div id="economy">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#faeaea">💰</div>
+        <div class="subj-info">
+          <div class="subj-title">5. Economy — अर्थशास्त्र</div>
+          <div class="subj-meta">~8–10 Questions | Indian Economy + Govt Finance + Maharashtra Economy</div>
+          <div class="subj-tags">
+            <span class="tag">Medium-High Priority</span>
+            <span class="tag blue">Banking & RBI always asked</span>
+            <span class="tag green">Budget terms are key</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          Economy tests both concepts and current data. Know the fundamentals (GDP, inflation, RBI tools) plus the latest Budget figures and scheme names. Questions are never deeply mathematical — they test understanding of economic concepts and policy.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Basics of Indian Economy</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">National Income — GDP, GNP, NDP, NNP — difference and formula understanding <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Sectors of economy — Primary, Secondary, Tertiary (with examples) <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Planning in India — Five Year Plans → NITI Aayog transition (2014) <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Economic Reforms 1991 — LPG (Liberalisation, Privatisation, Globalisation) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Poverty — BPL definition, poverty line, MGNREGA, PM-KISAN <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Unemployment — types: structural, cyclical, frictional, seasonal <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Population — Census data, demographic dividend, sex ratio, literacy rate <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Banking & Monetary Policy</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">RBI — functions, role as banker's bank, regulator <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Monetary Policy tools — Repo Rate, Reverse Repo Rate, CRR, SLR, OMO <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Inflation — types (demand-pull, cost-push), CPI vs WPI <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Commercial banks — functions, types of deposits, NABARD, SIDBI, NHB <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Payment banks, Small Finance Banks — concept <span class="depth-pill depth-low">Low</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Foreign Trade — Balance of Trade vs Balance of Payments; FDI and FII <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Government Finance — Budget & Fiscal Policy</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Union Budget — structure, revenue vs capital account <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Types of deficit — Revenue deficit, Fiscal deficit, Primary deficit — definitions <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">FRBM Act — what it mandates <span class="depth-pill depth-low">Low</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Taxes — Direct (Income Tax, Corporate Tax) vs Indirect (GST) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">GST — CGST, SGST, IGST; GST Council; which goods are exempt <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Government Auditing — CAG (Comptroller & Auditor General), role and powers <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">4</div>Agriculture & Maharashtra Economy</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Agricultural credit — Kisan Credit Card, NABARD, cooperative banks <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">MSP — what it is, who decides, which crops covered <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Maharashtra industries — sugarcane + sugar mills (Kolhapur, Solapur), cotton textiles, pharma <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Maharashtra economy rank — 1st largest state economy in India <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Important economic schemes — PM-KISAN, PMGSY, Swachh Bharat, Jan Dhan Yojana <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — ECONOMY</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>NCERT Class 11 Indian Economic Development + Class 12 Macroeconomics</strong> — covers all fundamentals clearly</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>Ramesh Singh — "Indian Economy"</strong> — for deeper understanding of monetary policy, budget, planning</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>Economic Survey summary + Budget speech summary</strong> — read highlights of current year</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Focus Areas</div>
+              <ul class="prep-list">
+                <li>Make a one-page "RBI Cheatsheet" — all policy tools with definitions</li>
+                <li>Memorise the Budget deficit types — they appear every year</li>
+                <li>Current year repo rate, inflation rate, GDP growth rate — track via RBI website</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== SCIENCE =================== -->
+  <div id="science">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#e6f5ea">🔬</div>
+        <div class="subj-info">
+          <div class="subj-title">6. General Science — सामान्य विज्ञान</div>
+          <div class="subj-meta">~10–12 Questions | Physics + Chemistry + Biology + Hygiene</div>
+          <div class="subj-tags">
+            <span class="tag">High Priority</span>
+            <span class="tag blue">Biology has most questions</span>
+            <span class="tag green">Class 8–10 NCERT is enough</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          Science questions are based on Class 8–10 Maharashtra State Board / NCERT level. Biology carries the highest weightage (5–6 questions), followed by Chemistry (3–4) and Physics (2–3). Questions are factual and conceptual — no complex numerical derivations.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Physics — Key Topics</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Optics — reflection, refraction, mirrors, lenses, human eye, EM spectrum <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Electricity — Ohm's Law, series/parallel circuits, Joule's heating effect, power (P=VI) <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Sound — frequency, amplitude, echo, ultrasound, sonar <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Heat — conduction, convection, radiation; latent heat; thermal expansion <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Radioactivity — alpha, beta, gamma; fission/fusion; nuclear energy <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Pressure — Archimedes, Bernoulli, Pascal's Law, atmospheric pressure <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#1b5c8a"></div><div class="topic-text">Force, Motion — Newton's laws, gravitation, free fall, escape velocity <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Chemistry — Key Topics</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Atomic structure — proton/neutron/electron, atomic number, mass number, isotopes <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Periodic Table — groups, periods, periodicity, metals vs non-metals <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Acids, Bases, Salts — pH scale, indicators, neutralisation <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Metals and Non-metals — reactivity series, corrosion, alloys <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Carbon compounds — allotropes, organic compounds, common uses <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#2a7a3b"></div><div class="topic-text">Chemical reactions — types (combination, decomposition, redox, displacement) <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Biology — Zoology & Botany (Highest Weightage)</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Human Physiology — all 7 systems: Digestive, Circulatory, Respiratory, Excretory, Nervous, Endocrine, Reproductive <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Vitamins — A, B-complex, C, D, E, K — sources and deficiency diseases <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Diseases — bacterial, viral, protozoan — causative agent, transmission, vaccine <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Classification — 5-Kingdom, Animal phyla, Plant groups <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Cell biology — organelles, DNA/RNA, mitosis/meiosis <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Photosynthesis — equation, chlorophyll, conditions required <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Genetics — Mendel's laws, dominant/recessive, GM crops (BT Cotton, Golden Rice) <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">4</div>Hygiene & Health</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Water-borne diseases — cholera, typhoid, jaundice — prevention <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Vector-borne diseases — malaria (Anopheles), dengue (Aedes) mosquito <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">National Health Programs — Pulse Polio, RNTCP, National AIDS Control <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#b5451b"></div><div class="topic-text">Food adulteration — FSSAI, common adulterants and tests <span class="depth-pill depth-low">Low</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — SCIENCE</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>NCERT Science Class 8, 9, 10</strong> — read all three books cover to cover. This is 80% of the science syllabus.</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>Maharashtra State Board Science Class 9–10</strong> — for state-specific topics and Marathi terminology</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>Lucent's General Science</strong> — for quick facts and current science/technology updates</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Approach</div>
+              <ul class="prep-list">
+                <li>Biology: Make a table for each human body system — organ | function | disease if organ fails</li>
+                <li>Vitamins: Make a table — Vitamin | Chemical name | Source | Deficiency disease</li>
+                <li>Chemistry: memorise the pH scale and common acids/bases (vinegar = 3, blood = 7.4, bleach = 12)</li>
+                <li>Diseases: make a table — Disease | Causative agent | Vector/mode | Vaccine</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== ARITHMETIC =================== -->
+  <div id="arithmetic">
+    <div class="subject">
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subj-icon" style="background:#faeeda">🔢</div>
+        <div class="subj-info">
+          <div class="subj-title">7. Arithmetic & Intelligence Test — अंकगणित व बुद्धिमापन</div>
+          <div class="subj-meta">~12–15 Questions | Speed + Accuracy + Logic | Highest Scoring Section</div>
+          <div class="subj-tags">
+            <span class="tag">Very High Priority</span>
+            <span class="tag blue">Most scoring if practiced</span>
+            <span class="tag green">Daily 20-minute practice needed</span>
+          </div>
+        </div>
+        <div class="subj-chevron">▼</div>
+      </div>
+      <div class="subject-body">
+        <div class="overview-box">
+          This is the section that separates serious candidates from others. Unlike knowledge-based subjects, Arithmetic and Reasoning reward <strong>practice and speed</strong>, not just study. Daily practice of 15–20 questions for 2 months will bring your accuracy to 90%+. Questions are Class 10 level — concept is simple, but speed is the challenge.
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">1</div>Number System & Basic Operations</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Types of numbers — Natural, Whole, Integer, Rational, Irrational, Prime, Composite <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">LCM and HCF — factorisation and division methods; word problems <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Divisibility rules — 2, 3, 4, 5, 6, 7, 8, 9, 11 — must memorise all <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Simplification — BODMAS order of operations <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Squares, cubes — 1² to 25², 1³ to 15³ — must memorise <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">2</div>Fractions, Decimals & Percentages</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Fraction operations — addition, subtraction, multiplication, division <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Fraction ↔ Decimal ↔ Percentage conversions — must be instant <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">% increase/decrease — percentage change formula <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Finding X% of Y — applied in profit/loss and discount questions <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">3</div>Ratio, Proportion & Mixture</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Ratio — comparison, simplification <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Direct and inverse proportion — word problems <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Partnership — profit sharing in capital ratio and time ratio <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Alligation/Mixture — mixing two things at different prices <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">4</div>Simple & Compound Interest</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">SI = PRT/100 — find P, R, T, SI from given data <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">CI formula — A = P(1 + r/100)^n — annually, half-yearly, quarterly <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Difference between SI and CI for same P, R, T <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">5</div>Profit, Loss & Discount</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">CP, SP, MP — relationships, formulas for profit% and loss% <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Discount — single discount, successive discounts <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Finding SP/CP when profit% is given; finding profit% when CP, SP given <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">6</div>Speed, Time & Distance</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">S = D/T — all 3 variable problems <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Train problems — length of train, crossing platform, crossing another train <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Boats and streams — upstream vs downstream speed formulas <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Average speed — when different speeds for equal distances vs equal times <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">7</div>Time & Work</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">If A does work in X days, A's 1-day work = 1/X <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Combined work problems — A+B together, A+B+C together <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Pipe and cistern — filling and emptying together <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">8</div>Average, Age & Statistics</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Average = Sum / Count — including weighted average <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Age problems — find present age when ratio/sum is given <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Mean, Median, Mode — calculation from frequency table <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">9</div>Mensuration</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">2D Figures — Area and Perimeter: Square, Rectangle, Triangle, Circle, Trapezium, Parallelogram <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">3D Figures — Volume and Surface Area: Cube, Cuboid, Cylinder, Cone, Sphere <span class="depth-pill depth-high">Deep</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">10</div>Verbal Reasoning (Intelligence Test)</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Number series — find the missing/next term <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Letter series — alphabetical patterns <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Analogies — number, word, letter-based <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Odd one out / Classification <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Coding-Decoding — letter shift codes, number codes <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Blood Relations — family tree problems <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Direction & Distance — compass direction problems <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Ranking & Ordering — 1st from left, 2nd from right etc. <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Syllogism — All, Some, No — Venn diagram method <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Statement & Conclusions / Statement & Arguments <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Seating Arrangement — linear (facing north/south) and circular <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Calendar — day of the week for a given date <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Clock — angle between hands, time problems <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <div class="unit-title"><div class="unit-num">11</div>Non-Verbal Reasoning</div>
+          <div class="topic-grid">
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Mirror image and water image of figures/clocks <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Paper folding and cutting — what shape results? <span class="depth-pill depth-mid">Medium</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Figure series completion <span class="depth-pill depth-high">Deep</span></div></div>
+            <div class="topic-row"><div class="topic-bullet" style="background:#ba7517"></div><div class="topic-text">Cube and dice — counting faces, opposite faces <span class="depth-pill depth-mid">Medium</span></div></div>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <div class="prep-box-title">📚 HOW TO PREPARE — ARITHMETIC & REASONING</div>
+          <div class="prep-body">
+            <div class="prep-section">
+              <div class="prep-label">Books</div>
+              <div class="book-item"><span class="book-icon">①</span><span><strong>R.S. Aggarwal — "Quantitative Aptitude"</strong> — Chapter-wise practice. Do every exercise at the end of each chapter. This alone is enough for arithmetic.</span></div>
+              <div class="book-item"><span class="book-icon">②</span><span><strong>R.S. Aggarwal — "Verbal & Non-Verbal Reasoning"</strong> — Complete both books. Section-wise: Verbal first, then Non-verbal.</span></div>
+              <div class="book-item"><span class="book-icon">③</span><span><strong>M. Tyra — "Quicker Maths"</strong> — for speed techniques (Vedic shortcuts). Optional but very useful.</span></div>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Daily Practice Plan</div>
+              <ul class="prep-list">
+                <li>Spend minimum 20–25 minutes daily on this section — treat it like a gym workout</li>
+                <li>Week 1–3: Arithmetic basics (number system → percentages → ratio → interest)</li>
+                <li>Week 4–6: Arithmetic applications (profit/loss → speed-time → work → mensuration)</li>
+                <li>Week 7–9: Verbal reasoning (series → analogies → coding → blood relations → seating)</li>
+                <li>Week 10–12: Non-verbal + full timed mock sets (20 questions in 12 minutes)</li>
+              </ul>
+            </div>
+            <div class="prep-section">
+              <div class="prep-label">Speed Tips (Must Do)</div>
+              <ul class="prep-list">
+                <li>Memorise multiplication tables 1–20 perfectly — saves 5–6 seconds per question</li>
+                <li>Memorise fraction-to-percentage: 1/2=50%, 1/3=33.3%, 1/4=25%, 1/5=20%, 1/6=16.67%, 1/7=14.28%, 1/8=12.5%</li>
+                <li>Memorise squares 1–25 and cubes 1–15 — appears in number series and simplification</li>
+                <li>For seating/arrangement: always draw a diagram on rough paper — don't try to solve in head</li>
+                <li>For syllogism: draw Venn diagrams — don't use logic alone; the visual method is 3x faster</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== STRATEGY =================== -->
+  <div id="strategy">
+    <h2 class="section-heading">🎯 Complete Preparation Strategy</h2>
+    <div class="strat-phases">
+      <div class="phase-card" style="border-top-color:#2a7a3b">
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-title">Foundation</div>
+        <div class="phase-months">Months 1–2</div>
+        <ul class="phase-points">
+          <li>Read NCERT Class 6–10 History, Geography, Science</li>
+          <li>Read Maharashtra State Board Class 8–10 for Maratha history + MH Geography</li>
+          <li>Start NCERT Polity Class 9 + Laxmikanth Chapters 1–15</li>
+          <li>Start Current Affairs notebook daily</li>
+        </ul>
+      </div>
+      <div class="phase-card" style="border-top-color:#1b5c8a">
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-title">Subject Mastery</div>
+        <div class="phase-months">Months 3–5</div>
+        <ul class="phase-points">
+          <li>Complete Laxmikanth (Polity), Spectrum (History), NCERT Economy</li>
+          <li>Start R.S. Aggarwal Arithmetic + Reasoning daily</li>
+          <li>Read Lucent's Science for science facts</li>
+          <li>Solve previous year MPSC papers (2015–2023) subject-wise</li>
+        </ul>
+      </div>
+      <div class="phase-card" style="border-top-color:#b5451b">
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-title">Mock Tests</div>
+        <div class="phase-months">Months 6–7</div>
+        <ul class="phase-points">
+          <li>3–5 full mocks (100Q / 60min) every week</li>
+          <li>Analyse every wrong answer — don't just retake mocks</li>
+          <li>Aim for 90+ attempts with 80%+ accuracy</li>
+          <li>Current affairs: intense coverage — read monthly magazine</li>
+        </ul>
+      </div>
+      <div class="phase-card" style="border-top-color:#7a3b8a">
+        <div class="phase-num">Phase 4</div>
+        <div class="phase-title">Revision</div>
+        <div class="phase-months">Final Month</div>
+        <ul class="phase-points">
+          <li>No new topics — only revision of notes</li>
+          <li>Solve last 7 years MPSC Combined papers</li>
+          <li>Daily current affairs capsules (5–10 min)</li>
+          <li>Practice arithmetic 20 questions daily for speed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>✅ Pro Tip: Attempt Strategy in the Exam Hall</strong>
+      Do Arithmetic+Reasoning first (35 seconds each, high accuracy), then Science, then Polity, then History/Geography, then Economy, leave Current Affairs for last (as they take thought). Skip and mark any question you're unsure about — return in the final 5 minutes. Never attempt more than 90 questions unless you're extremely confident on all of them.
+    </div>
+  </div>
+
+  <!-- =================== COMMON MISTAKES =================== -->
+  <div id="mistakes">
+    <h2 class="section-heading">⚠ Common Mistakes to Avoid</h2>
+    <ul class="mistakes-list">
+      <li class="mistake-item"><div class="mistake-num">1</div><div class="mistake-text"><strong>Over-focusing on Indian History vs Maharashtra History</strong> MPSC heavily weights Maharashtra content. Give at least 60% of history time to Maratha Empire + Social Reform movements.</div></li>
+      <li class="mistake-item"><div class="mistake-num">2</div><div class="mistake-text"><strong>Skipping Current Affairs ("I'll cover it later")</strong> Current Affairs = 10–15 questions. Start your daily newspaper reading from Day 1. It compounds over time — you can't cram 18 months in a week.</div></li>
+      <li class="mistake-item"><div class="mistake-num">3</div><div class="mistake-text"><strong>Reading too many books on one subject</strong> One complete book is far better than five half-finished books. For polity: just Laxmikanth. For history: just Spectrum + State Board.</div></li>
+      <li class="mistake-item"><div class="mistake-num">4</div><div class="mistake-text"><strong>Not practicing Arithmetic daily</strong> Arithmetic and Reasoning are skills — they decay if not practiced. Even 20 questions a day is non-negotiable. Most candidates fail here not because they don't know the concept, but because they're too slow.</div></li>
+      <li class="mistake-item"><div class="mistake-num">5</div><div class="mistake-text"><strong>Wild guessing under negative marking</strong> One wrong answer costs you 1.25 effective marks (–0.25 + the +1 you missed). Only attempt when you can eliminate at least 2 options. Skip honestly; guessing kills scores.</div></li>
+      <li class="mistake-item"><div class="mistake-num">6</div><div class="mistake-text"><strong>Neglecting map practice for Geography</strong> Questions on rivers, dams, districts, peaks are easy marks — but only if you've drawn the map yourself at least 10 times. Reading about Koyna Dam is not the same as locating it on a map.</div></li>
+      <li class="mistake-item"><div class="mistake-num">7</div><div class="mistake-text"><strong>Not doing previous year papers</strong> MPSC repeats question patterns, sometimes exact questions. Solving the last 7–10 years of MPSC Combined papers is the single highest ROI activity in your entire preparation.</div></li>
+    </ul>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>MPSC Combined Prelims — Complete Study Guide | Compiled for PSI · STI · ASO aspirants</p>
+  <p style="margin-top:6px">Always verify the latest syllabus at <strong>mpsc.gov.in</strong> before the exam</p>
+</footer>
+
+<script>
+function toggleSubject(header) {
+  var body = header.nextElementSibling;
+  var chevron = header.querySelector('.subj-chevron');
+  if (body.classList.contains('open')) {
+    body.classList.remove('open');
+    chevron.classList.remove('open');
+  } else {
+    body.classList.add('open');
+    chevron.classList.add('open');
+  }
+}
+// Auto-open first section
+document.addEventListener('DOMContentLoaded', function() {
+  var first = document.querySelector('.subject-header');
+  if (first) toggleSubject(first);
+});
+</script>
+
+</body>
+</html>
